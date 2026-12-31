@@ -3,10 +3,10 @@ from csv2html import id2item2score
 hws = [f'hw{i+1}' for i in range(6)]
 mids = [f'mid{i+1}' for i in range(2)]
 
-hws_ratio = 0.19
-mid1_ratio = 0.27
-mid2_ratio = 0.27
-final_ratio = 0.27
+hws_ratio = 0.15
+mid1_ratio = 0.28
+mid2_ratio = 0.28
+final_ratio = 0.29
 
 
 def get_dist(dist_from_other_class, nb_all_students, nb_of_no_show_in_exam, nb_of_withdrawed):
@@ -31,11 +31,13 @@ def get_dist(dist_from_other_class, nb_all_students, nb_of_no_show_in_exam, nb_o
     new_dist = [int(count / total * (nb_all_students - nb_failed))
                 for count in dist_from_other_class]
     # adjust 
-    new_dist[0] += 2
-    new_dist[1] += 2
-    new_dist[2] -= 1
-    new_dist[-3] -= 2
-    new_dist[-2] -= 1
+    #new_dist[1] -= 1
+    #new_dist[2] += 1
+    new_dist[5] += 1
+    new_dist[-4] -= 5
+    new_dist[-3] += 3
+    new_dist[-2] += 1
+
 
     residual = [(count / total * (nb_all_students - nb_failed) % 1)
                 for count in dist_from_other_class]
@@ -88,15 +90,15 @@ id_avgs += id_avgs_without_exam_score
 
 # determine distribution
 gpa = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'F', 'withdraw']
-dist_from_other_class = [26, 28, 15, 4, 6, 9, 3, 5, 3, 6, 12]
+dist_from_other_class = [20, 17, 18, 13, 3, 8, 8, 8, 3, 2, 7]
 print("dist of another class:", dist_from_other_class, "total:", sum(dist_from_other_class))
 percentage = list( map( lambda x: round( x/sum(dist_from_other_class[:-1]), 3), dist_from_other_class[:-1]) )
 print("precentage without withdrawed:", percentage, "total:", sum(percentage))
 print("Their Avg GPA:", cal_GPA(dist_from_other_class))
 
-all_students = 83
-nb_of_withdrawed = 0
-nb_of_no_show_in_exam = len(id_avgs_without_exam_score) - nb_of_withdrawed
+all_students = 126
+nb_of_withdrawed = 10
+nb_of_no_show_in_exam = len(id_avgs_without_exam_score)
 # print("no show in exam:", nb_of_no_show_in_exam)
 dist = get_dist(dist_from_other_class, all_students,
                 nb_of_no_show_in_exam, nb_of_withdrawed)
